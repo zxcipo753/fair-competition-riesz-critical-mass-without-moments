@@ -1,0 +1,36 @@
+{
+  "title": "Critical mass dichotomies, perturbations, and coexistence counterexamples for fair-competition Riesz systems without spatial moments",
+  "creators": [
+    {
+      "name": "Wu, Peiwei"
+    },
+    {
+      "name": "Peng, Qian"
+    }
+  ],
+  "publication_date": "2026-12-26",
+  "version": "v1.0.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>We study multispecies aggregation on Euclidean space of dimension d ≥ 2 with Riesz kernel |x|<sup>−a</sup>, 0 &lt; a &lt; d, and diffusion exponent 1 + a/d. The initial densities are nonnegative and integrable. Under detailed balance the sharp interaction-to-diffusion quotient separates global existence from finite-time collapse for every maximal solution in the stated class. At equality the peak remains bounded after any positive time. Above threshold the conclusion requires no sign condition on the energy and no spatial moments.</p><p>For directed attraction the stationary multiplier of each strongly connected component gives the all-data threshold for 0 &lt; a ≤ d − 2. For d − 2 &lt; a ≤ d − 1 we prove uniform peak bounds on the entire normalized critical mass box. The estimates hold near each irreducible reversible stochastic matrix. With at least three species these neighborhoods contain genuinely nonreversible matrices. For common speeds, synchronized solutions show that the dependence of the decay estimate on the mass deficit is optimal.</p><p>For all powers we classify global solutions of fixed shape under common translation and dilation on an isolated strongly connected group with an internal edge. For independent internally balanced critical sources initialized at translates and dilates of Theorem 3 profiles, the internal threshold of a connected balanced receiver determines globality for all receiver data.</p><p>For any N ≥ 2, common input strength κ &gt; 0 and 1 &lt; r &lt; N, we place N independent critical scalar sources sufficiently far apart. A synchronized irreducible stochastic receiver with unit speeds, identical inputs and r times the scalar critical mass per row admits both a nonradial stationary state and a finite-time collapsing trajectory. Only the receiver data change. This construction includes the non-Newtonian range d − 2 &lt; a &lt; d. The general all-data threshold for directed graphs in this range remains open.</p>",
+  "language": "eng",
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": [
+    "Riesz potentials",
+    "aggregation-diffusion equations",
+    "critical mass",
+    "multispecies Keller–Segel systems",
+    "directed interactions",
+    "detailed balance",
+    "finite-time blow-up",
+    "stationary states"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25652309",
+      "relation": "cites",
+      "scheme": "doi"
+    }
+  ]
+}

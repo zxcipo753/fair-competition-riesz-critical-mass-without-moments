@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite the preprint when using its results or the accompanying verification script."
+type: software
+title: "Critical mass dichotomies, perturbations, and coexistence counterexamples for fair-competition Riesz systems without spatial moments"
+authors:
+  - family-names: Wu
+    given-names: Peiwei
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+version: "v1.0.0"
+date-released: "2026-12-26"
+license: MIT
+preferred-citation:
+  type: unpublished
+  title: "Critical mass dichotomies, perturbations, and coexistence counterexamples for fair-competition Riesz systems without spatial moments"
+  authors:
+    - family-names: Wu
+      given-names: Peiwei
+    - family-names: Peng
+      given-names: Qian
+      email: qianpeng@student.unimelb.edu.au
+  year: 2026
+  month: 12
+  version: "v1.0.0"
+  notes: "Preprint, December 26, 2026."
