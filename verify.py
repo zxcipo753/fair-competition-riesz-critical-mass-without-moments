@@ -2,13 +2,15 @@
 """Finite rational checks for the accompanying paper, Python >=3.8.
 
 The ball, interval, finite entropy duality, Newtonian deformation and graph
-routines adapt two earlier companion scripts. Equation numbers refer to
+routines are complemented by checks of pressure inequalities, directed flows
+and the rescaling of compact cores. Equation numbers refer to
 main.pdf. No sibling files, network or third-party modules are needed.
 The checks concern finite identities and signs. The PDE arguments are analytic.
 """
+from collections import defaultdict
 from fractions import Fraction as F
 from itertools import product
-from math import isqrt
+from math import comb, gcd, isqrt
 
 counts = {}
 
@@ -441,30 +443,6 @@ def annulus():
                       and (j <= stop or width < 16*cost))
 
 
-def main():
-    if not __debug__:
-        raise RuntimeError("Run with assertions enabled")
-    profile_checks()
-    entropy_repairs()
-    tail_repair()
-    matrix_cap()
-    dynamics()
-    for d, a in parameters():
-        check_spherical_series(d, a)
-        powers(d, a)
-    print("PASS", len(list(parameters())), "parameter pairs, 20 spherical coefficients each")
-    print("PASS", check_intervals(), "paired interval computations")
-    print("PASS", check_balls(), "exact two-ball tangent comparisons in dimension 3")
-    level_checks()
-    deformation()
-    graph_checks()
-    cutoff_checks()
-    annulus()
-    for name, count in counts.items():
-        print("PASS", count, name)
-    print("Only finite arithmetic was checked. No PDE theorem is machine-verified.")
-
-
 def profile_checks():
     # All four-step nondecreasing paths on this increment grid in (55).
     radii = (F(0), F(1, 4), F(1, 2), F(1), F(2))
@@ -672,7 +650,7 @@ def dynamics():
         m = 1+th
         eps = (1-th)*(1-1/m)/3
         b = 1/m
-        # The reciprocal exponent map from (75) is affine. Check the
+        # The reciprocal exponent map in Section 19 is affine. Check the
         # one-step decrement, including parameters very close to theta=1.
         next_b = (b-(1-th)+eps)/th
         check("well bootstrap exponent", eps > 0 and th+eps < 1
@@ -721,6 +699,455 @@ def dynamics():
         vals = [a*x*(sign*x)+b*(sign*y)*(-y) for x, y in zip(c, s)]
         check("opposite phase coefficients", F(sum(vals), 4) == sign*F(a-b, 2)
               and sum(x*y for x, y in zip(c, s)) == 0)
+
+
+def scaling():
+    for d in range(2, 12):
+        for a in (F(1, 2), F(d, 3), F(d - 1), d - F(1, 3), d - F(1, 97)):
+            theta = a / d
+            for q in (theta / 2, theta, (1 + theta) / 2, F(1), F(3, 2)):
+                # Exponents in the common-amplitude transformation in Section 22.
+                length = (1 - q) / (d - a)
+                time = q + 2 * length
+                mass = 1 - d * length
+                check("mass covariance",
+                      time == 1 + (a + 2 - d) * length and
+                      mass == (d * q - a) / (d - a) and
+                      (mass == 0) == (q == theta))
+                # f=H^(-1)u(H^(-1/d)y,H^(-gamma)t)
+                gamma = q + F(2, d)
+                diff = -1 - gamma + 1 + q + F(2, d)
+                drift = -1 - gamma + 2 + (a + 2 - d) / d
+                check("height normalization",
+                      diff == 0 and drift == theta - q)
+                if q >= theta and q < 1:
+                    # theta=q recovers the original near-field exponent.
+                    near = 2 * (d - a) + d * q - d
+                    annulus = d * q + 2 + d - 2 * a - 2
+                    check("dyadic exponents",
+                          near == annulus == d + d * q - 2 * a > 0 and
+                          d * q + 2 - d * q == 2 and
+                          d * q + 2 - (a + 1) >= 1)
+                for U, W in product(range(1, 5), repeat=2):
+                    check("virial identity",
+                          d * q * U - a * W == a * (U - W) - (a - d * q) * U)
+            check("Lane-Emden parameter range",
+                  1 + theta - 2 / (2 - theta) ==
+                  theta * (1 - theta) / (2 - theta) > 0)
+            if a > d - 1:
+                p = theta - F(1, 2)
+                alpha = 1 + p
+                b = 1 / theta
+                check("weighted derivative powers",
+                      0 < p < F(1, 2) and alpha - theta == F(1, 2) and
+                      theta * (b + 1) == 1 + theta and
+                      p - 1 + F(1, 2) + 1 - theta == 0 and
+                      2 * p + 2 - theta == 1 + theta and
+                      2 * theta - 2 * p == 1 and
+                      2 * p - 1 + 1 - theta + theta == 2 * p and
+                      2 * p - 2 + 2 - theta + theta == 2 * p)
+            check("forcing error after time scaling",
+                  2 * (a + 1) - (a + 2) == a > 0)
+
+
+# Bivariate power sums. A monomial (c,i,j) is c*s**i*t**j.
+# Powers may be fractional or negative. All manipulations are exact.
+def combine(terms):
+    out = defaultdict(F)
+    for c, i, j in terms:
+        out[i, j] += c
+    return {ij: c for ij, c in out.items() if c}
+
+
+def partial(terms, index):
+    for c, i, j in terms:
+        if index == 0 and i:
+            yield c * i, i - 1, j
+        if index == 1 and j:
+            yield c * j, i, j - 1
+
+
+def along(terms):
+    return list(partial(terms, 0)) + list(partial(terms, 1))
+
+
+def on_diagonal(terms):
+    return combine((c, i + j, F(0)) for c, i, j in terms)
+
+
+def expand(terms, n, side, shift):
+    # upper: s=(1+x)^(2n), t=1. lower: s=1, t=(1+x)^(2n).
+    # Clear denominators by the SAME extra power on each side of an inequality.
+    coefs = defaultdict(F)
+    for c, i, j in terms:
+        power = 2 * n * ((i if side == "upper" else j) + shift)
+        if power < 0 or power != int(power):
+            raise ArithmeticError("uncleared binomial power")
+        power = int(power)
+        for k in range(power + 1):
+            coefs[k] += c * comb(power, k)
+    return {k: c for k, c in coefs.items() if c}
+
+
+def square_difference(power):
+    return [(1, 2 * power, 0), (-2, power, power), (1, 0, 2 * power)]
+
+
+def coefficient_bound(left, right, label):
+    # Prove left <= C*right on x>=0 with a finite rational C.
+    check(label,
+          bool(left) and bool(right) and min(right) == 2 and
+          all(c > 0 for c in right.values()) and
+          all(c <= 0 or k in right for k, c in left.items()))
+    C = max([F(1)] + [c / right[k] for k, c in left.items() if c > 0])
+    check(label,
+          all(C * right.get(k, 0) >= left.get(k, 0)
+              for k in set(left) | set(right)))
+
+
+def pressure():
+    # These b values realize the singular range in dimension two.
+    for n in range(2, 19):
+        for num in range(n + 1, 2 * n):
+            if gcd(n, num) != 1:
+                continue
+            b = F(num, n)
+            for side in ("upper", "lower"):
+                if side == "upper":
+                    H = [(1/(b+1), b+1, 0), (-1/b, b, 1), (1/(b*(b+1)), 0, b+1)]
+                    l = [(1, b, 0), (-1, b-1, 1)]
+                    Dl = [(b-1, b-1, 0), (1-b, b-2, 1)]
+                else:
+                    H = [(1/(b+2), b+2, -1), (-1/(b+1), b+1, 0),
+                         (1/((b+1)*(b+2)), 0, b+1)]
+                    l = [(1, b+1, -1), (-1, b, 0)]
+                    Dl = [(b+1, b, -1), (-b, b-1, 0), (-1, b+1, -2)]
+                check("pressure differentiation",
+                      combine(partial(H, 0)) == combine(l) and
+                      not on_diagonal(H) and not on_diagonal(l) and
+                      combine(along(l)) == combine(Dl))
+                # D H(s,t) has quadratic coefficient (b-1)/2 at s=t=1.
+                DH = along(H)
+                check("two-pressure tangent",
+                      not on_diagonal(DH) and not on_diagonal(partial(DH, 0)) and
+                      sum(c for c, _, _ in partial(partial(DH, 0), 0)) == b - 1)
+                L2 = [(c*d, i+k, j+h) for c, i, j in l for d, k, h in l]
+                Db2 = square_difference(b/2)
+                power_cost = square_difference((b+1)/2)
+                l_cost = [(c, i+b, j) for c, i, j in Db2]
+                def poly(terms):
+                    return expand(terms, n, side, 0 if side == "upper" else 2)
+                coefficient_bound(poly(Db2), poly(DH), "directional lower bound")
+                coefficient_bound(poly(H), poly(power_cost), "primitive upper bound")
+                coefficient_bound(poly(L2), poly(l_cost), "pressure multiplier upper bound")
+                check("nonnegative primitive",
+                      all(v > 0 for v in poly(H).values()))
+    # In t<0 the primitive is s^(b+1)/(b+1) and the derivative is s^b.
+    # No limit from the positive-pressure side is used for the derivative at t=0.
+
+
+def matvec(a, x):
+    return [sum(c*d for c, d in zip(row, x)) for row in a]
+
+
+def matrices():
+    for n in (3, 4, 5):
+        idx = range(n)
+        for raw in (list(range(1, n+1)), [1]*n, list(range(n, 0, -1))):
+            pi = [F(i, sum(raw)) for i in raw]
+            # pi_i P_ij = pi_i pi_j plus a circulation on an oriented polygon.
+            for divisor in (2, 17, 101):
+                eps = min(pi)**2 / divisor
+                C = [[eps * (int((i+1) % n == j) - int((j+1) % n == i))
+                      for j in idx] for i in idx]
+                P = [[pi[j] + C[i][j]/pi[i] for j in idx] for i in idx]
+                A = [[(P[i][j] - pi[j]*P[j][i]/pi[i])/2 for j in idx] for i in idx]
+                check("directed invariants",
+                      all(sum(row) == 1 and min(row) > 0 for row in P) and
+                      all(sum(pi[i]*P[i][j] for i in idx) == pi[j] for j in idx)
+                      and all(pi[i]*A[i][j] == C[i][j] for i in idx for j in idx)
+                      and C[0][1] > 0)
+                for x in product(range(3), repeat=n):
+                    y = [F(x[(i+1) % n] - x[i], i+1) for i in idx]
+                    xbar, ybar = sum(a*b for a,b in zip(pi,x)), sum(a*b for a,b in zip(pi,y))
+                    z, w = [a-xbar for a in x], [a-ybar for a in y]
+                    raw_work = sum(pi[i]*x[i]*t for i,t in enumerate(matvec(A, y)))
+                    centered = sum(pi[i]*z[i]*t for i,t in enumerate(matvec(A, w)))
+                    variance = sum(pi[i]*z[i]**2 for i in idx)
+                    check("centered skew and variance",
+                          raw_work == centered and
+                          variance == sum(pi[i]*x[i]**2 for i in idx)-xbar**2 >= 0)
+        # Genuine directed collapse lift. Use b_i = (i+1)^k and q=j/k.
+        for k in range(2, 9):
+            for j in range(1, k):
+                b = [(i+1)**k for i in idx]
+                D = [F(1, (i+1)**j) for i in idx]
+                chi = [[F(int((i+1) % n == l), b[l]) for l in idx] for i in idx]
+                check("synchronized directed cycle",
+                      chi[0][1] > 0 == chi[1][0] and
+                      all(D[i]*(i+1)**(j+k) == b[i] for i in idx) and
+                      matvec(chi, b) == [1]*n)
+
+
+def return_identities():
+    # An exact finite Dirichlet form on a weighted spatial chain.
+    # The potential is spatially symmetric. Species have neither common speeds
+    # nor a reversibility constraint. No discretization limit is used.
+    for n in (3, 4, 6):
+        species = range(n)
+        for mode in (0, 1, 2):
+            # A lazy one-way cycle. The through-flow pi_i p_i is constant.
+            jump = [F(1) if mode == 0 else F(i + 1, i + 1 + mode)
+                    for i in species]
+            norm = sum(1 / x for x in jump)
+            pi = [1/(x*norm) for x in jump]
+            speed = [F(i + 2, n + 1 - i) for i in species]
+            P = [[(1 - jump[i])*int(i == j) + jump[i]*int((i+1) % n == j)
+                  for j in species] for i in species]
+            H = [[(P[i][j]+pi[j]*P[j][i]/pi[i])/2 for j in species]
+                 for i in species]
+            check("one-way stationary flows",
+                  all(sum(row) == 1 for row in H) and
+                  all(pi[i]*H[i][j] == pi[j]*H[j][i]
+                      for i in species for j in species) and
+                  P[0][1] > 0 == P[1][0])
+            for size in range(3, 8):
+                nodes = range(size)
+                edges = range(size-1)
+                K = [[F(1, 1+abs(i-j)) for j in nodes] for i in nodes]
+                conduct = [F((size-k-1)**3, 2+k) for k in edges]
+                V = [F(3*size, size-k) for k in nodes]
+                for trial in range(1, 8):
+                    f = []
+                    for i in species:
+                        row = [F(((i+1)*trial*(k+1)+k*k) % 13 - 6, i+k+1)
+                               for k in edges]
+                        f.append(row + [-sum(row)])
+                    Kf = [matvec(K, row) for row in f]
+                    def pressure_on_chain(A):
+                        return [[V[k]*f[i][k]-sum(A[i][j]*Kf[j][k] for j in species)
+                                 for k in nodes] for i in species]
+                    l = pressure_on_chain(P)
+                    symmetric_l = pressure_on_chain(H)
+                    dN = F(0)
+                    for i in species:
+                        z = F(0)
+                        for k in edges:
+                            z += f[i][k]
+                            dot_z = speed[i]*conduct[k]*(l[i][k+1]-l[i][k])
+                            dN += pi[i]*z*dot_z/(speed[i]*conduct[k])
+                    cost = sum(pi[i]*f[i][k]*symmetric_l[i][k]
+                               for i in species for k in nodes)
+                    check("inverse-norm identity on weighted chains",
+                          dN == -cost)
+    for b in (F(101,100), F(11,10), F(5,3), F(2), F(13,2), F(19)):
+        theta = 1/b
+        check("boundary and exterior powers",
+              b*(1-theta) + 1-b == 0 and b-1 > 0 and
+              1/(1+theta)-F(1,2) > 0)
+        # First variation in the excess parameter in the energy decomposition in Section 21.
+        m = 1 + theta
+        check("mass-excess sign",
+              m-2 == -(1-theta) < 0)
+    for k in range(1, 14):
+        # Dilation by lambda, then restart in a frame whose origin is the mean.
+        w = [F(k, 5), F(k + 1, 7), F(1, k+1)]
+        x = [F(1, k+2), F(k-2, 4), -F(k, 3)]
+        W = sum(w)
+        Z = sum(u*y for u,y in zip(w,x))
+        I = sum(u*y*y/2 for u,y in zip(w,x))
+        lam = F(k+1, k+2)
+        new_x = [(y-Z/W)/lam for y in x]
+        check("recentering and dilation",
+              sum(u*y for u,y in zip(w,new_x)) == 0 and
+              sum(u*y*y/2 for u,y in zip(w,new_x)) ==
+              (I-Z*Z/(2*W))/(lam*lam))
+        for power in (2, 3, 4, 6, 9):
+            factor = lam**power
+            check("finite geometric time sum",
+                  sum(factor**j for j in range(20)) ==
+                  (1-factor**20)/(1-factor) < 1/(1-factor))
+            check("center travel sum",
+                  sum((1-lam)*lam**j for j in range(20)) ==
+                  1-lam**20 < 1)
+
+
+def restart_checks():
+    for k in range(3, 11):
+        for j in range(1, k):
+            if gcd(j, k) != 1:
+                continue
+            theta = F(j, k)
+            for sign in (-1, 0, 1):
+                # r=base^k makes all mass powers rational, including subcritical.
+                base = 1 + F(sign, 100*k)
+                r, rm = base**k, base**(k+j)
+                delta = r-1
+                check("three signs of mass perturbation",
+                      (rm-r*r) * sign < 0 if sign else rm == r*r == 1)
+                check("sample second-order energy bound",
+                      abs(rm-r*r+(1-theta)*delta) <= 2*delta*delta)
+                for U, W in ((F(1),F(1)), (F(7,5),F(5,4)), (F(1),F(2,3))):
+                    check("energy at shifted mass",
+                          rm*U-r*r*W == r*r*(U-W)+(rm-r*r)*U)
+    for k in range(1, 8):
+        d = 2*k
+        # a=d-1/2, exponent a+2 represented by a square length multiplier
+        for sign in (-1, 1):
+            e = F(1, 100*k)
+            root = 1 + sign*e
+            ratio = root*root
+            factor = root**(2*d+3)
+            check("sample two-sided scale increments",
+                  (factor-1)*sign >= e and
+                  (factor-1)*sign <= (4*d+6)*e and
+                  (ratio-1)*sign > e)
+        e0 = F(1, 100*k)
+        check("critical restart allowances",
+              sum(e0*F(3, 4)**i for i in range(50)) < 4*e0 and
+              all(F(3, 4)*e0*F(3, 4)**i == e0*F(3, 4)**(i+1)
+                  for i in range(50)))
+
+
+def scalar_checks():
+    """One-row identities in the cap and the frame of the external velocity."""
+    for speed, mass, field in product((F(1, 5), F(1), F(9, 2)),
+                                      (F(1, 2), F(99, 100), F(1)),
+                                      (F(-5, 7), F(0), F(3))):
+        weight = 1 / speed
+        velocity = (weight * mass * field) / (weight * mass)
+        check("one-row moving frame", velocity == field and weight * speed == 1)
+        for U, W in ((F(4), F(3)), (F(7, 5), F(7, 5))):
+            # In one row the scalar energies coincide and the Jensen cost is zero.
+            P, pi, gap = F(1), F(1), F(1)
+            adjoint = pi * P / pi
+            H, A = (P + adjoint) / 2, (P - adjoint) / 2
+            cost = pi * U - pi * H * W
+            check("one-row reversible energy",
+                  A == 0 and cost == (1-gap)*pi*(U-W) + gap*(U-W) >= 0)
+
+
+def pressure_edges():
+    """Test both positive-side limits, the axes and near-diagonal ratios."""
+    for b in (F(128,127), F(97,96), F(3,2), F(253,127), F(2),
+              F(5,2), F(7,2), F(19), F(101)):
+        k, n = b.numerator, b.denominator
+        for x in (F(0), F(1, 10**6), F(1,3), F(1,2), F(2,3), 1-F(1,10**6), F(1)):
+            t = x**(2*n)
+            tb = x**(2*k)
+            # Orientations (1,t) and (t,1). At t=0 use the trace from t>0.
+            for s_power, t_power, deriv, primitive, mult in (
+                (F(1), tb, ((b-1)-b*t+tb)/b,
+                 1/(b+1)-t/b+t*tb/(b*(b+1)), 1-t),
+                (tb, F(1), (1-(b+2)*tb+(b+2)*tb*t-tb*t*t)/(b+2),
+                 tb*t*t/(b+2)-tb*t/(b+1)+1/((b+1)*(b+2)), tb*(t-1))):
+                dist = s_power + t_power - 2*x**k
+                check("pressure endpoints and ratios",
+                      dist == (1-x**k)**2 and 0 <= primitive <= (1-x**(k+n))**2
+                      and mult**2 <= 4*s_power*dist
+                      and deriv >= (b-1)*dist/(4*(b+1)**2)
+                      and (deriv == 0) == (x == 1))
+        check("pressure derivative jump", 0 < (b-1)/b < 1)
+
+
+def inverse_cycles():
+    """Solve on a pinned spatial cycle and test the three essential symmetries."""
+    flow = ((7,2,3,0), (0,0,2,0), (2,0,1,3), (3,0,0,1))
+    c = (F(1,97), F(11,7), F(5), F(103))
+    rows = range(4)
+    masses = [sum(row) for row in flow]
+    pi = [F(x, sum(masses)) for x in masses]
+    P = [[F(x, sum(row)) for x in row] for row in flow]
+    H = [[(P[i][j]+pi[j]*P[j][i]/pi[i])/2 for j in rows] for i in rows]
+    wrong = [[(P[i][j]+P[j][i])/2 for j in rows] for i in rows]
+    check("stationary cycle with chords",
+          all(sum(flow[i][j] for i in rows) == masses[j] for j in rows))
+    for size, exponent in product((3, 5, 8), (1, 2, 7, 19)):
+        nodes = range(size)
+        L = [[F(0)]*size for _ in nodes]
+        for x in nodes:
+            y, w = (x+1) % size, F(size-x, size)**exponent
+            L[x][x] += w
+            L[y][y] += w
+            L[x][y] -= w
+            L[y][x] -= w
+
+        def solve(rhs):
+            # Delete the last equation, pin the last potential to zero.
+            a = [line[:-1]+[b] for line, b in zip(L[:-1], rhs)]
+            for col in range(size-1):
+                pivot = a[col][col]
+                a[col] = [u/pivot for u in a[col]]
+                for row in range(size-1):
+                    if row != col:
+                        z = a[row][col]
+                        a[row] = [u-z*v for u, v in zip(a[row], a[col])]
+            return [line[-1] for line in a]+[F(0)]
+
+        K = [[F(1,1+abs(x-y)) for y in nodes] for x in nodes]
+        Kbad = [row[:] for row in K]
+        Kbad[0][1] += 1
+        V = [F(2*size, size-x) for x in nodes]
+        for h in range(1,10):
+            f = [[F(((h+1)*(i+2)*(x+3)+x*x*i) % 17 - 8, 1+x+2*i)
+                  for x in nodes] for i in rows]
+            for row in f:
+                row[-1] -= sum(row)
+            phi = [solve(row) for row in f]
+            check("pinned cycle residual", all(matvec(L,u) == v for u, v in zip(phi,f)))
+
+            def residual(kernel, symmetric, weights):
+                pot = [matvec(kernel, row) for row in f]
+
+                def pressure_at(matrix, i):
+                    return [V[x]*f[i][x] - sum(matrix[i][j]*pot[j][x] for j in rows)
+                            for x in nodes]
+
+                total = F(0)
+                for i in rows:
+                    d = matvec(L, pressure_at(P,i))
+                    ell = pressure_at(symmetric,i)
+                    total += sum(pi[i]*f[i][x]*ell[x] - weights[i]*c[i]*phi[i][x]*d[x]
+                                 for x in nodes)
+                return total
+
+            weights = [pi[i]/c[i] for i in rows]
+            check("inverse pairing on spatial cycles", residual(K,H,weights) == 0)
+            check("negative controls for inverse pairing",
+                  residual(K,H,pi) != 0 and residual(K,wrong,weights) != 0
+                  and residual(Kbad,H,weights) != 0)
+
+
+def main():
+    if not __debug__:
+        raise RuntimeError("Run with assertions enabled")
+    profile_checks()
+    entropy_repairs()
+    tail_repair()
+    matrix_cap()
+    dynamics()
+    for d, a in parameters():
+        check_spherical_series(d, a)
+        powers(d, a)
+    print("PASS", len(list(parameters())), "parameter pairs, 20 spherical coefficients each")
+    print("PASS", check_intervals(), "paired interval computations")
+    print("PASS", check_balls(), "exact two-ball tangent comparisons in dimension 3")
+    level_checks()
+    deformation()
+    graph_checks()
+    cutoff_checks()
+    annulus()
+    scaling()
+    pressure()
+    matrices()
+    return_identities()
+    restart_checks()
+    scalar_checks()
+    pressure_edges()
+    inverse_cycles()
+    for name, count in counts.items():
+        print("PASS", count, name)
+    print("Only finite arithmetic was checked. No PDE theorem is machine-verified.")
 
 
 if __name__ == "__main__":
