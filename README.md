@@ -5,7 +5,7 @@ Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
 [Paper](main.pdf) · [LaTeX source](main.tex) · [Lean 4 companion](directed-riesz-lean4-l125.tar.xz) · [Arithmetic checks](verify.py) · [Citation](CITATION.cff)
 
-The companion is based on the [published manuscript of December 26, 2026](https://doi.org/10.5281/zenodo.25656374). The paper supplied here adds a [formalization section](main.pdf#page=92). The theorem statements and analytic proofs are unchanged.
+The [published paper and companion](https://doi.org/10.5281/zenodo.25672474) include the original [Lean archive](directed-riesz-lean4-l125.tar.xz), whose input digests refer to the [December 26 manuscript](https://doi.org/10.5281/zenodo.25656374). The [formalization section](main.pdf#page=93) describes the checked results. The extension to unequal core masses in [Corollary 14.1](main.pdf#page=82) is proved analytically here.
 
 Three populations attract one another around a one-way cycle. Can a change of spatial scale turn global diffusion into collapse while all masses and coefficients stay fixed? For a common power $1+q$ below the critical power $1+a/d$, the answer is yes. At equality, a mass-preserving dilation changes only the clock. The shape of the data and the directions of the interactions then matter.
 
@@ -15,11 +15,11 @@ The kernel is $K(x)=|x|^{-a}$ on $\mathbb R^d$, with $d\ge2$ and $0<a<d$. The ma
 
 | Question | Result |
 | --- | --- |
-| [Which common powers admit a mass threshold?](main.pdf#page=84) | Theorem 16 gives a scaling obstruction for every $q>0$ with $q\ne a/d$. For $a/d<q<1$ all integrable data give global solutions. For $0<q<a/d$ sufficiently small height gives globality, and a fitted directed cycle has both behaviors on every point of a prescribed ray. |
+| [Which common powers admit a mass threshold?](main.pdf#page=85) | Theorem 16 gives a scaling obstruction for every $q>0$ with $q\ne a/d$. For $a/d<q<1$ all integrable data give global solutions. For $0<q<a/d$ sufficiently small height gives globality, and a fitted directed cycle has both behaviors on every point of a prescribed ray. |
 | [When is the critical dichotomy complete?](main.pdf#page=3) | Theorems 1–4 give the local theory and the sharp detailed-balance dichotomy without moments. For $0<a\le d-2$ the stationary multipliers characterize globality for all data on arbitrary directed graphs. |
 | [What is uniform near reversibility?](main.pdf#page=49) | Theorem 9 gives the closed mass box, the decay rate with a deficit, and a finite-time estimate for prescribed velocities. The matrix neighborhood is independent of the deficit and the bounds on the velocities. |
 | [What forces collapse on a larger graph?](main.pdf#page=72) | Theorem 14 treats any interacting strongly connected component with every normalized mass strictly above $M_c$ in one normalization. Other components and arrows between components are allowed. The data can be radial. The continuation can break symmetry. |
-| [What happens near the common profile?](main.pdf#page=82) | For $d-2<a<d$, Theorem 15 allows any irreducible stochastic matrix and speeds on an isolated component. Under the stated support, height, centering, second moment and energy restrictions, the peak has two-sided bounds for small common excess or deficit. At equality the solution converges exponentially in $L^1$ and $L^2$ to a translate and dilation of the optimizer. |
+| [What happens near the common profile?](main.pdf#page=83) | For $d-2<a<d$, Theorem 15 allows any irreducible stochastic matrix and speeds on an isolated component. Under the stated support, height, centering, second moment and energy restrictions, the peak has two-sided bounds for small common excess or deficit. At equality the solution converges exponentially in $L^1$ and $L^2$ to a translate and dilation of the optimizer. |
 
 ### The mass box and the common ray
 
@@ -27,7 +27,7 @@ At $q=a/d$, write $u_i=b_i v_i$ within an interacting component, with $D_i=c_i b
 
 For an isolated group near an irreducible reversible matrix and any fixed positive speeds, the entire box $0\le L_i\le M_c$ has a uniform peak bound after restart. A positive deficit $\Delta=\sum_i(M_c-L_i)$ gives $B_v(t)\le C(\Delta t)^{-d/(a+2)}$. On the ray $L_i=rM_c$ in every row, the exact all-data threshold is $r=1$. [Section 16.10](main.pdf#page=59) follows a family from a reversible matrix to the one-way cycle at speeds $(1,2,5)$.
 
-For $d-2<a<d$ the general directed problem remains open. For example, on the pure cycle with $D_i=\chi_{i,i+1}=c_i$ cyclically, the only normalization has $b_i=1$. At $(1,2,2)M_c$ the stationary multiplier is below one, but the first mass misses the strict hypothesis of Theorem 14. The global bound for unrestricted shapes also needs the matrix neighborhood. The general mixed-mass criterion and the possibility of a changing-shape global supercritical trajectory on an isolated nonreversible component remain unresolved here.
+For $d-2<a<d$, fix a vector $h$ with $\sum_i\pi_i h_i>0$, where $\pi$ is the invariant probability of $P$. For sufficiently small $e>0$ depending on the direction, $L_i\ge(1+e h_i)M_c$ in every row suffices for collapse from suitable data along every maximal continuation. On the one-way three-cycle the law is uniform. Thus $h=(-1,1,1)$ works even though one row is below $M_c$. The general mixed-mass criterion and the possibility of global supercritical motion with changing shape in an isolated nonreversible group remain unresolved here.
 
 ### Guide to the proofs
 
@@ -36,13 +36,13 @@ For $d-2<a<d$ the general directed problem remains open. For example, on the pur
 - [Sections 17–19](main.pdf#page=60) classify fixed shapes, treat stationary critical sources and construct a reducible system with a stationary state and a collapsing trajectory at the same masses and source positions.
 - [Sections 21.4–21.8](main.pdf#page=76) identify the limiting flux on the entire space. An annular example explains why the exterior transport must be accounted for before passing to the energy. The weighted inverse norm gives a bound independent of the observation time. Repeated recentering then retains the collapsing core and keeps the excess masses separate.
 
-The Newtonian companion by Peiwei Wu and Qian Peng, [*A sharp mass dichotomy for multispecies Keller–Segel systems*](https://doi.org/10.5281/zenodo.25652309), includes the Newtonian rigidity and separated equilibria in Theorem C and Section 10. Section 1.1 of the present paper explains the relationship between the arguments.
+The Newtonian companion by Peiwei Wu and Qian Peng, [*A sharp mass dichotomy for multispecies Keller–Segel systems*](https://doi.org/10.5281/zenodo.25648489), includes the Newtonian rigidity and separated equilibria in Theorem C and Section 10. Section 1.1 of the present paper explains the relationship between the arguments.
 
 ## Lean 4 companion
 
 **Partial formalization** (`paper_complete: false`). Lean proves the physical Riesz pairing identity, the directed energy bound on the closed mass box and rigidity at zero energy for an irreducible stochastic matrix with a supplied positive stationary probability. The common-ray result characterizes realizability and nonnegative energy for every shape. For the specified weak class, dilation transports maximal solutions in both directions. PDE existence, the estimates needed to restart the evolving core and the dynamical dichotomies remain analytic.
 
-The 37 source modules and their umbrella contain 320 explicit theorem declarations, including 127 new ones. The recorded remote Nanoda check covers 50,619 declarations including dependencies and generated names. The only axioms are `propext`, `Classical.choice` and `Quot.sound`. The archive preserves the original paper fingerprints in `paper.json` and all files covered by `SHA256SUMS`.
+The 37 source modules and their umbrella contain 320 explicit theorem declarations, including 127 added to the earlier formalization. The recorded remote Nanoda check covers 50,619 declarations including dependencies and generated names. The only axioms are `propext`, `Classical.choice` and `Quot.sound`. The archive preserves the original paper fingerprints in `paper.json` and all files covered by `SHA256SUMS`.
 
 ### Regular return in §§21.6–21.7
 

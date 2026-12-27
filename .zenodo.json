@@ -1,0 +1,38 @@
+{
+  "title": "Critical mass and collapse in directed Riesz systems without spatial moment assumptions",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "publication_date": "2026-12-27",
+  "version": "v2.1.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>We study a finite system of densities on Euclidean space of dimension d ≥ 2 with nonnegative, possibly nonsymmetric sensitivities and Riesz kernel |x|<sup>−a</sup>, 0 &lt; a &lt; d. A common diffusion power 1 + q permits a finite positive mass threshold on a ray only at q = a/d. For a/d &lt; q &lt; 1 all integrable data give global solutions. For 0 &lt; q &lt; a/d a fixed one-way cycle admits global and collapsing solutions at every mass factor on a prescribed ray. A spatial dilation suffices to change the outcome.</p><p>At the critical power, detailed balance gives a dichotomy for every maximal solution without spatial moment assumptions. For arbitrary directed arrays with a ≤ d − 2, the stationary multipliers of the strongly connected components characterize global existence for all data.</p><p>For 0 &lt; a &lt; d, normalize the internal coefficients of an isolated component to a stochastic matrix. Near every irreducible reversible matrix all solutions are global when each normalized mass is at most the unit scalar critical mass M<sub>c</sub>. A positive total deficit Δ gives the peak bound C(Δt)<sup>−d/(a+2)</sup>. A corrected moment treats the singular range d − 1 &lt; a &lt; d. Bounded incoming velocities satisfying a one-sided spatial bound preserve the exclusion of finite-time peak divergence.</p><p>For any irreducible stochastic matrix and any positive speeds, if all normalized masses of one component strictly exceed M<sub>c</sub> in some internal normalization, compact data can force every maximal solution to collapse, even in a larger directed system. This gives the exact all-data threshold on the common normalized ray near reversibility. For d − 2 &lt; a &lt; d, near a common optimizer in an isolated component, we obtain two-sided peak estimates and exponential convergence at equality under explicit support, height, moment and energy restrictions. The general directed criterion for this range remains open.</p>",
+  "language": "eng",
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": [
+    "Riesz potentials",
+    "aggregation-diffusion equations",
+    "critical mass",
+    "multispecies Keller–Segel systems",
+    "directed interactions",
+    "finite-time blow-up",
+    "Lane–Emden stability",
+    "detailed balance"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25652309",
+      "relation": "cites",
+      "scheme": "doi"
+    }
+  ]
+}

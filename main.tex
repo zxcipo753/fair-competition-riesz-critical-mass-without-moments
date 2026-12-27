@@ -36,36 +36,29 @@ without spatial moment assumptions}
 \begin{document}
 \maketitle
 \begin{abstract}
-For a system of interacting densities on $\mathbb R^d$, $d\ge2$, with
-Riesz kernel $|x|^{-a}$, $0<a<d$, we ask when the masses alone ensure
-global existence for all integrable data. A common diffusion power $1+q$, $q>0$,
-allows a finite positive threshold on a mass ray only if $q=a/d$.
-For $a/d<q<1$ all solutions are global. For $0<q<a/d$ a
-fixed one-way cycle admits both global and collapsing solutions
-at every mass factor on a prescribed ray.
+Consider aggregation by $|x|^{-a}$ on $\mathbb R^d$ with diffusion power
+$1+a/d$, $d\ge2$, $0<a<d$. Under detailed balance, let $S$ be the
+supremum of the interaction-to-diffusion energy ratio at prescribed
+masses. Every maximal solution from nonnegative $L^1$ data is global
+if $S\le1$ and collapses in finite time if $S>1$, without spatial moment or
+energy-sign assumptions. For arbitrary directed interactions with
+$a\le d-2$, global existence for all data holds exactly when
+each strongly connected component has a stationary multiplier at least one.
 
-At $q=a/d$, under detailed balance, a sharp quotient separates global
-existence from finite-time collapse for every maximal solution, without a
-moment or energy-sign assumption. For directed interactions we characterize
-globality for all data when $a\le d-2$. For the full range $0<a<d$,
-write $L_i$ for the row masses after normalizing the attraction
-to a stochastic matrix. Near any
-irreducible reversible matrix every solution in the box $L_i\le M_c$ is
-global for the isolated system, where $M_c$ is the unit scalar
-critical mass. A positive total
-deficit $\Delta=\sum_i(M_c-L_i)$ gives the peak bound $C(\Delta t)^{-d/(a+2)}$. For
-$d-1<a<d$ a correction to the localized moment controls the singular
-velocity.
+Normalize a component's internal attraction to an irreducible stochastic
+matrix $P$, with rescaled masses $L_i$ and unit scalar critical mass $M_c$.
+For $0<a<d$, the isolated component is global throughout $L_i\le M_c$
+near any irreducible reversible matrix, with peak bound $C(\Delta t)^{-d/(a+2)}$
+when $\Delta=\sum_i(M_c-L_i)>0$.
 
-For \emph{any} irreducible stochastic matrix and positive row speeds,
-if every normalized mass in one strongly connected component exceeds
-$M_c$, we construct compact data forcing every maximal solution to
-collapse, even with other components present. This gives the exact
-threshold on the common mass ray near reversibility. For $d-2<a<d$
-we also obtain two-sided rates and critical convergence for an isolated
-component under explicit support, height, moment and energy conditions
-near a common optimizer. The general directed criterion in this range
-remains open.
+For every irreducible $P$ and arbitrary positive speeds, if $L_i\ge M_c$ in
+every row with at least one strict inequality, some bounded, compactly supported data force
+every maximal solution to collapse, even in larger networks. For
+$d-2<a<d$, fix a direction $h$ of positive mean under the invariant
+probability of $P$. Then $L_i\ge(1+e h_i)M_c$ in every row suffices
+for sufficiently small $e>0$, allowing rows below $M_c$.
+Among common diffusion powers $1+q$, $q>0$, only $q=a/d$ permits a finite
+positive threshold along a mass ray.
 
 \end{abstract}
 
@@ -224,9 +217,9 @@ The shapes are arbitrary. For $\Delta=\sum_i(M_c-L_i)>0$,
 $B_v(t)\le C(\Delta t)^{-1/\gamma}$. The neighborhood also works
 for the finite-time estimate with bounded incoming velocities under
 the one-sided condition \eqref{eq:incoming}.
-\item \textbf{Supercritical components (Theorem~\ref{thm:14}).}
+\item \textbf{Supercritical components (Theorem~\ref{thm:14} and Corollary~\ref{cor:unequal}).}
 For any irreducible $P$ and any positive speeds, if one component
-admits a normalization with $L_i>M_c$ in every row, there are bounded
+admits a normalization with $L_i\ge M_c$ in every row and at least one strict inequality, there are bounded
 compact data forcing every maximal solution of the full system to
 collapse. Thus near reversibility the common ray has the exact
 all-data threshold $r=1$, with no equality constraint on the speeds.
@@ -268,19 +261,22 @@ gives a one-input example of infinite-time concentration. Theorem~\ref{thm:6}
 constructs expanding profiles at every subcritical factor and collapsing
 profiles just above the threshold on every directed mass ray.
 Theorem~\ref{thm:7} relates uniform decay on mass boxes to bounded ancient
-solutions. Theorem~\ref{thm:8} gives data forcing every solution to break down
+solutions. Theorem~\ref{thm:8} gives data forcing every maximal solution to break down
 in any graph containing a balanced supercritical component.
 
 \Needspace{3\baselineskip}
-\textbf{What the sufficient condition misses.}
+\textbf{Unequal masses on a cycle.}
 Take $P_{12}=P_{23}=P_{31}=1$ with $D_i=c_i$ and
 $\chi_{i,i+1}=c_i$ cyclically, for instance $c=(1,2,5)$. The
 normalizing equations are $b_{i+1}=b_i^\theta$. Cycling gives
 $b_i=1$. At masses $(1,2,2)M_c$, strict monotonicity in
 Theorem~\ref{thm:3} gives $\lambda_C<1$, yet no normalization puts
-all three masses strictly above $M_c$. Continuity even permits a
-small decrease in the first mass. Thus the hypothesis of
-Theorem~\ref{thm:14} is stronger than multiplier supercriticality.
+all three masses strictly above $M_c$. For $a\le d-2$,
+Theorem~\ref{thm:4} applies. For $d-2<a<d$, Corollary~\ref{cor:unequal}
+below gives data forcing collapse even at $(1-e,2,2)M_c$ for small
+$e>0$. The core has masses $(1-e,1+e,1+e)M_c$. Its mean excess is
+positive for the uniform invariant law. The argument gives no test
+for a general mass vector with $\lambda_C<1$.
 
 \Needspace{4\baselineskip}
 \textbf{Remaining questions.} For $d-2<a<d$, we do not determine globality for all data
@@ -297,10 +293,13 @@ The scaling of the quotient and its variational role are classical. See Calvez,
 Carrillo and Hoffmann~\cite[Theorems~2.8--2.9 and 3.1]{Fair}. The difficulty in
 the dynamical question is visible by separating many subcritical bumps. Even at
 a large total mass their cross-interactions can be made arbitrarily small and
-their combined energy strictly positive. See the Newtonian question in Blanchet,
-Carrillo and Lauren\c{c}ot~\cite{BCL}, the blow-up result for radial data of
-Bedrossian and Kim~\cite[Theorem~9]{BK}, and Yao~\cite[Lemma~3.1]{Yao} on the
-scalar critical bound. With fractional signal exponent $s=(d-a)/2>1$, Bian and
+their combined energy strictly positive. Blanchet, Carrillo and Lauren\c{c}ot~\cite{BCL} raised
+the question of supercritical blow-up at positive energy for the
+Newtonian equation. Bedrossian and Kim~\cite[Theorem~9]{BK} prove
+blow-up for continuous radial data positive at the origin.
+Yao~\cite[Lemma~3.1]{Yao} gives a uniform bound at critical mass
+for bounded continuous data. Both results assume a finite second moment.
+With fractional signal exponent $s=(d-a)/2>1$, Bian and
 Zou~\cite[Theorems~8--9]{BZ} obtain blow-up for a choice of negative-energy data
 above the threshold and global existence strictly below it. The choice of data
 matters here.
@@ -309,8 +308,8 @@ For scalar admissible kernels, Bedrossian, Rodr\'iguez and
 Bertozzi~\cite[Theorems~5 and 7]{BRB} give, under the respective assumptions
 there, existence of supercritical blow-up data and subcritical global bounds.
 For Newtonian two-species cross-attraction, Carrillo and Lin~\cite[Theorem~1.4
-and Fig.~2]{CL} give globality strictly below the mass curve and finite-time
-blow-up for selected data above it. They explicitly leave the curve and the
+and Fig.~2]{CL} prove globality of free-energy solutions strictly below
+the mass curve and finite-time blow-up for selected data above it. They explicitly leave the curve and the
 all-data question above it open. Related multispecies results include Lin and
 Zeng~\cite{LZ} for Poisson signals and He and Tadmor~\cite{HT} and Karmakar and
 Wolansky~\cite{KW} for planar logarithmic models. The latter use linear
@@ -1878,8 +1877,8 @@ The pure solution has $L'=c_i H^\theta L^{1-\gamma}$.
 A bounded initial datum is ordered below the comparison if $L(0)S_i\le M_i/B(0)$
 by concavity of $Q_i$ and the upper bound $\min(B(0)s,M_i)$ on arbitrary sets.
 Process components in topological order. For previous bounded groups the
-incoming term is $\le b(t)s$ with $b$ a bound for the respective field
-divergences. On any fixed finite horizon take a constant majorant. When
+incoming term is $\le b(t)s$ with $b$ an upper bound on the negative divergence
+of each incoming velocity. On any fixed finite horizon take a constant majorant. When
 $\lambda\ge1$, $L'=-b L$ suffices, proving globality by \eqref{eq:2} and
 positive-time restart. If critical groups have no incoming edges, take them
 stationary. For a strictly subcritical group let $g>0$ be a lower bound on
@@ -2075,11 +2074,11 @@ bound on every finite horizon was established independently in \S\ref{sec:9.3}.
 Take a critical group and a pure diffuser with an arrow of strength $\kappa$ to
 \emph{every} group vertex, no feedback, no other inputs. Let $v_0$ be the
 unit-volume profile of that diffuser and $R(t)=(R_0^\gamma+v t)^{1/\gamma}$ its
-evolving volume as above. The incoming field divergence at the center is
+evolving volume as above. The negative divergence of the incoming velocity at the center is
 \[
                b(t)=\kappa (T*v_0)(0)/(R_0^\gamma+vt).
 \]
-The divergence is radial decreasing by convolution and its maximum is $b(t)$. On
+This negative divergence is radially nonincreasing by convolution and has maximum $b(t)$. On
 a ball of volume $s\le R(t)$ the cumulative input lies between
 $b(t)s[1-C(s/R(t))^{1/d}]$ and $b(t)s$. Indeed $T*v_0$ is Lipschitz on the unit
 ball by transferring the derivative to the compact Lipschitz density, also for
@@ -2115,18 +2114,18 @@ Suppose each strongly connected component separately admits detailed balance.
 There is no restriction on the arrows between components.
 
 \begin{enumerate}
-\item If all components are strictly subcritical, every solution is global with
+\item If all components are strictly subcritical, every maximal solution is global with
 $B(t)\le C t^{-1/\gamma}$. If every component is at most critical and all
-critical components are sources, every solution is global with $B(t)\le C B(s)$
+critical components are sources, every maximal solution is global with $B(t)\le C B(s)$
 for $t\ge s>0$, including $s=0$ for bounded data. A supercritical source forces
-finite-time breakdown of every solution.
+finite-time breakdown of every maximal solution.
 \item Take two connected, internally balanced critical components, with one positive
 arrow from a vertex of the first into any vertex of the second and no other
 external arrows. There exist bounded compactly supported radial data for which
 the first group is stationary, the whole solution is global and \emph{every
 species in the second group converges narrowly to its mass at the origin} as
 $t\to\infty$. In particular the height of each such species tends to infinity.
-The conclusion holds for every radial solution from these data. One may use two
+The conclusion holds for every maximal radial solution from these data. One may use two
 singletons with critical self-attraction. This example applies also in dimension
 two.
 \end{enumerate}
@@ -2747,7 +2746,7 @@ is the remaining distinction in applying the criterion.
 \begin{corollary}\label{cor:7.1}
 Fix $d\ge3$ and any directed array, diffusivities and upper masses for which
 $S_{\mathrm{dir}}<1$ at $a=d-2$ in the normalization \eqref{eq:1}. Then for some
-$\epsilon>0$ at \emph{every} $d-2<a<d-2+\epsilon$ all solutions in that mass box
+$\epsilon>0$ at \emph{every} $d-2<a<d-2+\epsilon$ all maximal solutions in that mass box
 are global and obey $B(t)\le C t^{-d/(a+2)}$ with a common $C$. Small changes in
 the coefficients and mass ceilings are also allowed. For $d=2$, any fixed array,
 positive diffusivities and finite mass ceilings have this conclusion for all
@@ -5129,6 +5128,84 @@ reservation is bounded by \eqref{eq:sum}. Iteration now contradicts globality as
 \S\ref{sec:21.7}. This proves Theorem~\ref{thm:14}.
 
 \Needspace{25\baselineskip}
+\subsection{Unequal core masses}\label{sec:unequal}
+
+The linear term in the energy under rowwise changes of amplitude
+at a common optimizer depends only on the mean mass perturbation. The averaging law is $\pi$, even though the
+moment uses the weights $\pi_i/c_i$.
+
+\begin{corollary}\label{cor:unequal}
+In Theorem~\ref{thm:14} let $d-2<a<d$. Fix a real vector $h$ with
+$\bar h=\sum_i\pi_i h_i>0$. There is $e_h>0$ such that the same
+conclusion holds whenever, for some $0<e<e_h$,
+\[
+                    L_i\ge (1+e h_i)M_c\qquad\text{for all }i .
+\]
+In particular, it suffices that $L_i\ge M_c$ for all $i$ with strict
+inequality in at least one row.
+\end{corollary}
+
+\begin{proof}
+Put $r_i=1+e h_i$, take core masses $r_iM_c$ and set
+$\bar v_i=v_i/r_i$, $F_b=F(\bar v)$. Use the actual $v$ in the
+evolution, $I$ and $Z$, with $M_w=M_c\sum_i w_i r_i$.
+Use \eqref{eq:restart} as before. To realize it, take $r_i Q$ in
+each row and apply the common dilation with factor
+$(\sum_i w_i r_i/\sum_i w_i)^{1/2}$. The constants may depend on $h$.
+No uniformity is asserted as $\bar h$ tends to zero.
+
+On the fixed support and height range of \S\ref{sec:21.2},
+passing from $v$ to $\bar v$ changes the moments by $O(e)$ and
+the $m/2$ powers by $O(e)$ in $L^2$. Thus the fixed comparison
+still holds with $C\mathcal B$, since it starts from
+\eqref{eq:gap} for $\bar v$. For $a>d-1$ the pairwise
+power differences give $C_*(v)\le C(F_b+e^2)$. In place of \eqref{eq:excess} use
+\[
+ F(v)=F_b-e k_*\bar h+O(e\sqrt{\mathcal B}+e^2).
+\]
+Indeed the coefficient of $e$ at fixed $\bar v$ is
+\[
+ \sum_i\pi_i h_i\left(\frac m\theta\int\bar v_i^m
+              -\sum_j H_{ij}\mathcal K(\bar v_i,\bar v_j)\right).
+\]
+Reversibility of $H$ combines the two interaction terms.
+Replacing every $\bar v_i$ by $Q$ costs $O(\sqrt{\mathcal B})$
+by bounded heights, fixed supports and local integrability of $K$.
+Now $\mathcal K(Q,Q)=2U(Q\mathbf1)$. The Taylor error is uniform
+for $1/2\le r_i\le 2$.
+
+The estimates \eqref{eq:coarse} concern $v$ itself, whose
+equation has not changed. The new
+$O(e^2)$ cost in \eqref{eq:intfield} is an initial cost, absorbed
+in $b_0$. In the energy difference the constant $-e k_*\bar h$
+cancels. The same Young and Gronwall estimates therefore give
+\eqref{eq:uniform}, and the moment identity gives
+\[
+       |I(s)-I_*+a k_*\bar h\, e s|+|Z(s)|\le C_S b_0 .
+\]
+Every row still retains a uniformly positive inner mass, so the
+inward front of \S\ref{sec:21.3} applies unchanged.
+
+In \S\ref{sec:21.4} the integral of $f_i^e$ is now
+$\sqrt e\,h_i M_c$, which tends to zero. Replacing $v_i$ by
+$\bar v_i$ in either limit of \eqref{eq:strong} costs
+$O_S(\sqrt e)$ in $L^2$. The exterior transport equation uses
+$v_i/e$ as before, and division by $r_i$ preserves the exterior
+mass bound. The limiting measure still vanishes on the open
+exterior after $S_0$. Each $\bar v_i$ has exactly
+mass $M_c$, so the constant first variation cancels row by row
+in \eqref{eq:energyconv}. Thus the same zero-mass limit and
+\eqref{eq:average} give the return window. After fixing that window,
+choose $\eta$ and then $e_h$ small compared with the positive
+moment drift coefficient $a k_*\bar h$. Recentering and dilation
+again give $1-Ce\le\lambda\le1-ce$ and multiply $F_b$ by $\lambda^a$.
+Place only the nonnegative remainders $L_i-r_i M_c$ outside,
+omitting zero packets. The separation and time sum in
+\S\ref{sec:21.8} prove the assertion. For the last claim take $h$
+to be the coordinate vector of a row with positive excess.
+\end{proof}
+
+\Needspace{7\baselineskip}
 \subsection{Dynamics near a common optimizer}\label{sec:21.9}
 
 For an isolated component we can track all three signs of the mass
@@ -5277,8 +5354,8 @@ For $0<q<1$ we have the following additional assertions.
 data and every such solution is global. For fixed mass ceilings,
 $B(t)\le C(1+t^{-1/\gamma_q})$.
 \item If $q<\theta$, for any directed coefficients and fixed mass
-ceilings, bounded starts of sufficiently small height give only
-global solutions, with
+ceilings, every maximal solution from bounded data of sufficiently
+small height is global, with
 $B(t)\le C\min(B(0),t^{-1/\gamma_q})$.
 For each $0<a<d$, $0<q<\theta$ and each prescribed positive
 mass ray with $n\ge3$ species, there is a fixed one-way cycle
@@ -5497,7 +5574,7 @@ nonnegative function of any prescribed mass. Write
 \]
 At $f_\lambda(x)=\lambda^d f(\lambda x)$ the energies scale as $\lambda^{dq}U$ and
 $\lambda^a W$. For $q<\theta$ take $\lambda$ large enough that $F(f_\lambda)<0$.
-Every scalar solution from this datum collapses. Indeed $F$ decreases by the
+Every maximal scalar solution from this datum collapses. Indeed $F$ decreases by the
 pressure test and the even-kernel energy identity, and for $I=\frac12\int |x|^2 u$,
 \[
  I'=dq\, U-aW=aF-(a-dq)U\le a F(f_\lambda)<0 .
@@ -5767,9 +5844,12 @@ provides no formal verification of these statements.
 \clearpage
 \section*{Formalization}
 \addcontentsline{toc}{section}{Formalization}
-The Lean~4 companion formalizes selected parts of the proofs.
-For example, the positivity of $\mathcal K$ used in \eqref{eq:gap}
-has a real-space proof in Lean. Put $K_b(x)=|x|^{-b}$ with
+The Lean~4 companion covers selected arguments. Its 37 source modules
+contain 320 explicit theorem declarations. The archived Nanoda check
+covers 50,619 declarations, including dependencies and generated names.
+
+Lean proves the positivity of $\mathcal K$ used in \eqref{eq:gap}
+in real space. Put $K_b(x)=|x|^{-b}$ with
 $b=(d+a)/2$. For nonnegative $f,g\in L^1\cap L^m$ the companion proves
 \[
   \int (K_b*f)(z)(K_b*g)(z)\,dz=C_{d,a}\mathcal K(f,g),
@@ -5780,13 +5860,17 @@ the spatial integrals.
 
 For an irreducible stochastic matrix with a given positive stationary
 probability, Lean proves the energy bound on the closed mass box and
-rigidity at zero energy. For $M\ge0$, the condition $M\le M_c$
+rigidity at zero energy. In the latter case all rows agree almost
+everywhere. Either all vanish or their common density has mass $M_c$
+and zero scalar energy. For $M\ge0$, the condition $M\le M_c$
 is equivalent to the conjunction of two properties. The common mass
 $M$ is realizable, and \emph{every} admissible shape of that common
 mass has nonnegative energy. This is the variational part of the threshold. For the class
 of weak solutions defined by spatial tests and integrated flux identities
 in the companion, Lean also proves that the dilation in \S\ref{sec:22}
-transports maximal solutions in both directions.
+transports maximal solutions in both directions. Equivalence of that
+test formulation with the space-time formulation of \S\ref{sec:1}
+is not part of the formal proof.
 
 The return argument in \S\ref{sec:21.7} illustrates the role of the
 analytic hypotheses. Given absolutely continuous paths with the
@@ -5806,21 +5890,19 @@ $\tfrac12(\mathcal N(a)-\mathcal N(b))\le\mathcal N(0)/2$,
 which is strictly less than $(b-a)\eta/2$. Thus, for
 any prescribed sets of full measure $G_k\subset(a,b]$, every
 sufficiently large $k$ admits $t\in G_k$ with $F_k(t)<\eta/2$.
-For $F_k=F_b/e_k$ along the approximating sequence, the analytic
+For $F_k=F_b/e_k$ on a window inside $(S_0,S)$, the analytic
 argument in \eqref{eq:energyconv} supplies the required limit.
-PDE existence, the restart estimates and the dynamical dichotomies
-remain analytic.
-
-The companion contains 320 explicit theorem declarations, including
-127 new ones, in 37 modules and an umbrella module. The recorded
-Nanoda check covers 50,619 declarations including dependencies and
-generated declarations. Only \texttt{propext}, \texttt{Classical.choice}
-and \texttt{Quot.sound} occur as axioms.
+The construction of the limiting paths, PDE existence, the restart
+estimates and the proofs of global existence and collapse remain analytic. In particular,
+the formal construction of exterior additions assumes $L_i>M_c$ in
+every row and gives densities of arbitrarily negative energy. It does not construct
+the evolving core of Theorem~\ref{thm:14} or treat
+Corollary~\ref{cor:unequal}.
 
 \Needspace{7\baselineskip}
 \section*{Author contributions and use of AI}
 \addcontentsline{toc}{section}{Author contributions and use of AI}
-Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, Lean 4 formalization, and manuscript drafting.
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, Lean 4 formalization, and manuscript preparation and editing.
 
 \clearpage
 \begin{thebibliography}{99}
@@ -5940,7 +6022,7 @@ Oxford University Press, Oxford, 2006.
 Peiwei Wu and Qian Peng.
 \emph{A sharp mass dichotomy for multispecies Keller--Segel systems}.
 Zenodo, December~26, 2026.
-\href{https://doi.org/10.5281/zenodo.25652309}{doi:10.5281/zenodo.25652309}.
+\href{https://doi.org/10.5281/zenodo.25648489}{doi:10.5281/zenodo.25648489}.
 
 \bibitem{Yao}
 Y.~Yao.
