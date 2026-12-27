@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the preprint when using its results or the accompanying verification script."
+message: "Please cite the preprint when using its results or the accompanying Lean proofs and arithmetic checks."
 type: software
 title: "Critical mass and collapse in directed Riesz systems without spatial moment assumptions"
 authors:
@@ -10,8 +10,8 @@ authors:
     given-names: Qian
     orcid: "https://orcid.org/0009-0009-2486-2485"
     email: qianpeng@student.unimelb.edu.au
-version: "v2.0.0"
-date-released: "2026-12-26"
+version: "v2.1.0"
+date-released: "2026-12-27"
 license: MIT
 preferred-citation:
   type: unpublished
@@ -26,5 +26,5 @@ preferred-citation:
       email: qianpeng@student.unimelb.edu.au
   year: 2026
   month: 12
-  version: "v2.0.0"
+  version: "v2.1.0"
   notes: "Preprint, December 26, 2026."

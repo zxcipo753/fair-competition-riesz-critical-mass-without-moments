@@ -5764,12 +5764,65 @@ the continuum estimates, compactness, exterior transport, existence
 of return times and the conclusions about solutions. The script
 provides no formal verification of these statements.
 
+\clearpage
+\section*{Formalization}
+\addcontentsline{toc}{section}{Formalization}
+The Lean~4 companion formalizes selected parts of the proofs.
+For example, the positivity of $\mathcal K$ used in \eqref{eq:gap}
+has a real-space proof in Lean. Put $K_b(x)=|x|^{-b}$ with
+$b=(d+a)/2$. For nonnegative $f,g\in L^1\cap L^m$ the companion proves
+\[
+  \int (K_b*f)(z)(K_b*g)(z)\,dz=C_{d,a}\mathcal K(f,g),
+  \qquad C_{d,a}>0.
+\]
+The formal proof establishes absolute integrability before interchanging
+the spatial integrals.
+
+For an irreducible stochastic matrix with a given positive stationary
+probability, Lean proves the energy bound on the closed mass box and
+rigidity at zero energy. For $M\ge0$, the condition $M\le M_c$
+is equivalent to the conjunction of two properties. The common mass
+$M$ is realizable, and \emph{every} admissible shape of that common
+mass has nonnegative energy. This is the variational part of the threshold. For the class
+of weak solutions defined by spatial tests and integrated flux identities
+in the companion, Lean also proves that the dilation in \S\ref{sec:22}
+transports maximal solutions in both directions.
+
+The return argument in \S\ref{sec:21.7} illustrates the role of the
+analytic hypotheses. Given absolutely continuous paths with the
+evolution and symmetric pairing identities of \S\ref{sec:21.6},
+Lean derives \eqref{eq:inverse} and its integral form. Write
+$\mathrm{cost}(t)=\mathfrak f(f(t))$ and let $0\le a<b\le S$.
+The lemma \texttt{DualReturn.regular\_return} assumes nonnegative
+cost almost everywhere on $(0,S]$, $\mathcal N(0)<(b-a)\eta$,
+and interval integrability of each $F_k$ on $[a,b]$. Its hypothesis
+\texttt{hconv} specifies the limit
+\[
+  \lim_{k\to\infty}\int_a^b F_k(t)\,dt
+       =\int_a^b \mathrm{cost}(t)\,dt .
+\]
+By \eqref{eq:inverse} the right side equals
+$\tfrac12(\mathcal N(a)-\mathcal N(b))\le\mathcal N(0)/2$,
+which is strictly less than $(b-a)\eta/2$. Thus, for
+any prescribed sets of full measure $G_k\subset(a,b]$, every
+sufficiently large $k$ admits $t\in G_k$ with $F_k(t)<\eta/2$.
+For $F_k=F_b/e_k$ along the approximating sequence, the analytic
+argument in \eqref{eq:energyconv} supplies the required limit.
+PDE existence, the restart estimates and the dynamical dichotomies
+remain analytic.
+
+The companion contains 320 explicit theorem declarations, including
+127 new ones, in 37 modules and an umbrella module. The recorded
+Nanoda check covers 50,619 declarations including dependencies and
+generated declarations. Only \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound} occur as axioms.
+
 \Needspace{7\baselineskip}
 \section*{Author contributions and use of AI}
 \addcontentsline{toc}{section}{Author contributions and use of AI}
-Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, Lean 4 formalization, and manuscript drafting.
 
-\Needspace{11\baselineskip}
+\clearpage
 \begin{thebibliography}{99}
 \addcontentsline{toc}{section}{References}
 \small
