@@ -10,7 +10,7 @@ authors:
     given-names: Qian
     orcid: "https://orcid.org/0009-0009-2486-2485"
     email: qianpeng@student.unimelb.edu.au
-version: "v2.1.0"
+version: "v2.2.1"
 date-released: "2026-12-27"
 license: MIT
 preferred-citation:
@@ -26,5 +26,5 @@ preferred-citation:
       email: qianpeng@student.unimelb.edu.au
   year: 2026
   month: 12
-  version: "v2.1.0"
+  version: "v2.2.1"
   notes: "Preprint, December 26, 2026."

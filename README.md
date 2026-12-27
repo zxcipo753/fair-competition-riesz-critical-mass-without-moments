@@ -3,9 +3,9 @@
 [Peiwei Wu](https://orcid.org/0009-0008-3096-1669) and [Qian Peng](https://orcid.org/0009-0009-2486-2485) · December 26, 2026  
 Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
-[Paper](main.pdf) · [LaTeX source](main.tex) · [Lean 4 companion](directed-riesz-lean4-l125.tar.xz) · [Arithmetic checks](verify.py) · [Citation](CITATION.cff)
+[Paper](main.pdf) · [LaTeX source](main.tex) · [Partial Lean 4 companion](https://github.com/zxcipo753/fair-competition-riesz-critical-mass-without-moments/releases/download/v2.2.1/directed-riesz-lean4-v2.2.1.tar.xz) · [Arithmetic checks](verify.py) · [Citation](CITATION.cff)
 
-The [published paper and companion](https://doi.org/10.5281/zenodo.25672474) include the original [Lean archive](directed-riesz-lean4-l125.tar.xz), whose input digests refer to the [December 26 manuscript](https://doi.org/10.5281/zenodo.25656374). The [formalization section](main.pdf#page=93) describes the checked results. The extension to unequal core masses in [Corollary 14.1](main.pdf#page=82) is proved analytically here.
+The [manuscript](https://doi.org/10.5281/zenodo.25673105) and its PDF are unchanged. The [formalization section](main.pdf#page=93) describes the archive available when the manuscript was written. This distribution adds a separate companion. Its scope includes the variational part of [Corollary 14.1](main.pdf#page=82) and a conditional reduction of its dynamics for a single normalized component.
 
 Three populations attract one another around a one-way cycle. Can a change of spatial scale turn global diffusion into collapse while all masses and coefficients stay fixed? For a common power $1+q$ below the critical power $1+a/d$, the answer is yes. At equality, a mass-preserving dilation changes only the clock. The shape of the data and the directions of the interactions then matter.
 
@@ -40,13 +40,13 @@ The Newtonian companion by Peiwei Wu and Qian Peng, [*A sharp mass dichotomy for
 
 ## Lean 4 companion
 
-**Partial formalization** (`paper_complete: false`). Lean proves the physical Riesz pairing identity, the directed energy bound on the closed mass box and rigidity at zero energy for an irreducible stochastic matrix with a supplied positive stationary probability. The common-ray result characterizes realizability and nonnegative energy for every shape. For the specified weak class, dilation transports maximal solutions in both directions. PDE existence, the estimates needed to restart the evolving core and the dynamical dichotomies remain analytic.
+**Partial formalization.** Lean proves the physical Riesz pairing identity, the directed energy bound on the closed mass box and rigidity at zero energy for an irreducible stochastic matrix with a supplied positive stationary probability. The common-ray result characterizes realizability and nonnegative energy for every shape. For the specified weak class, dilation transports maximal solutions in both directions. PDE existence, the estimates needed to restart the evolving core and the dynamical dichotomies remain analytic.
 
-The 37 source modules and their umbrella contain 320 explicit theorem declarations, including 127 added to the earlier formalization. The recorded remote Nanoda check covers 50,619 declarations including dependencies and generated names. The only axioms are `propext`, `Classical.choice` and `Quot.sound`. The archive preserves the original paper fingerprints in `paper.json` and all files covered by `SHA256SUMS`.
+The companion contains 48 library modules and an umbrella, with 398 theorems among 654 explicit declarations. The archived Nanoda check covers 51,293 declarations including dependencies and generated names. The only axioms are `propext`, `Classical.choice` and `Quot.sound`. See `LEAN_BUNDLE/SCOPE.md` for the analytic hypotheses and `LEAN_BUNDLE/paper.json` for the manuscript and distribution hashes.
 
 ### Regular return in §§21.6–21.7
 
-In `LEAN_BUNDLE/SCOPE.md:38`, read the return criterion under the stated absolute continuity, evolution and symmetric pairing hypotheses. Write $N=\mathcal N$ for the weighted inverse norm in §21.6. The precise criterion in `DualReturn.regular_return` is as follows.
+In `LEAN_BUNDLE/SCOPE.md`, read the return criterion under the stated absolute continuity, evolution and symmetric pairing hypotheses. Write $N=\mathcal N$ for the weighted inverse norm in §21.6. The precise criterion in `DualReturn.regular_return` is as follows.
 
 > Let $0\le a<b\le S$. Assume the cost is nonnegative almost everywhere on $(0,S]$, $N(0)<(b-a)\eta$, each $F_k$ is interval integrable on $[a,b]$, and $\int_a^b F_k\to\int_a^b\mathrm{cost}$. If each good set has full measure in $(a,b]$, every sufficiently large $k$ admits a good $t\in(a,b]$ with $F_k(t)<\eta/2$.
 
@@ -54,7 +54,7 @@ Here `hi` gives interval integrability and `hconv` requires convergence to the i
 
 ## Reproduction
 
-Run from the directory containing this file. The final command builds into a separate directory to preserve the supplied PDF. Tectonic needs a populated cache when used offline.
+Download the [companion archive](https://github.com/zxcipo753/fair-competition-riesz-critical-mass-without-moments/releases/download/v2.2.1/directed-riesz-lean4-v2.2.1.tar.xz) into the directory containing this file if it is absent. Run the commands there. The final command builds into a separate directory to preserve the supplied PDF. Tectonic needs a populated cache when used offline.
 
 ~~~sh
 export OMP_NUM_THREADS=1
@@ -77,7 +77,7 @@ The verifier uses the Python standard library with assertions enabled on Python 
 The arithmetic checks concern finite examples. To check the archive separately, run the following commands from the package directory.
 
 ~~~sh
-tar -xJf directed-riesz-lean4-l125.tar.xz
+tar -xJf directed-riesz-lean4-v2.2.1.tar.xz
 cd LEAN_BUNDLE
 python3 -I -B check_hashes.py
 python3 -I -B audit_export.py
@@ -86,3 +86,7 @@ python3 -I -B audit_export.py
 These offline checks verify the digests, inventory and exported dependency records. They do not replay proofs. The remote proof-checking logs and configuration are included in the archive.
 
 The package is distributed under the [MIT License](LICENSE).
+
+## Author contributions and use of AI
+
+Peiwei Wu and Qian Peng developed the mathematical framework and proof strategy, reviewed the manuscript and take responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, Lean 4 formalization and manuscript preparation.
